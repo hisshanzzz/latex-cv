@@ -28,11 +28,11 @@ window.SPELLQUEST_CONFIG = {
   hubEmail: "mailto:englishprohubclass@gmail.com",
   personalEmail: "mailto:hisshanm@yahoo.com",
   asgardeo: {
-    // Root org NAME from console URL /t/<name>/ — not the UUID
+    // Root org NAME from console URL /t/<name>/, not the UUID
     org: "englishprohub",
     // Optional: Organization Management UUID (child/B2B org). Not used in baseUrl.
     organizationId: "9c1bb48d-5cd8-426d-b4b7-f5df74ab77d2",
-    // "eu" or "us" — englishprohub lives on EU (myaccount.eu.asgardeo.io)
+    // "eu" or "us": englishprohub lives on EU (myaccount.eu.asgardeo.io)
     region: "eu",
     // Explicit EU baseUrl (preferred by auth.js)
     baseUrl: "https://api.eu.asgardeo.io/t/englishprohub",

@@ -17,7 +17,7 @@
       return {
         ok: false,
         status: 0,
-        data: { error: "Network error — are you on Netlify Dev / a live deploy?" },
+        data: { error: "Network error. Are you on Netlify Dev / a live deploy?" },
         err,
       };
     }

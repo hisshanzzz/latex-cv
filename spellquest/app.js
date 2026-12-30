@@ -8,25 +8,25 @@
     {
       id: "starter",
       title: "Starter",
-      grades: "Grades 1–5",
+      grades: "Grades 1 to 5",
       blurb: "Short, friendly words to build confidence.",
     },
     {
       id: "builder",
       title: "Builder",
-      grades: "Grades 6–9",
+      grades: "Grades 6 to 9",
       blurb: "School vocabulary and spelling patterns.",
     },
     {
       id: "challenger",
       title: "Challenger",
-      grades: "Grades 10–11",
+      grades: "Grades 10 to 11",
       blurb: "Contest-ready words and tricky patterns.",
     },
     {
       id: "elite",
       title: "Elite",
-      grades: "Grades 12–13",
+      grades: "Grades 12 to 13",
       blurb: "Rare spellings and advanced vocabulary.",
     },
     {
@@ -149,14 +149,14 @@
     }
     const scores = (res.data && res.data.scores) || [];
     if (!scores.length) {
-      list.innerHTML = "<li>No scores yet — clear a bee stage to appear here.</li>";
+      list.innerHTML = "<li>No scores yet. Clear a bee stage to appear here.</li>";
       return;
     }
     list.innerHTML = scores
       .slice(0, 20)
       .map(
         (row, i) =>
-          `<li><strong>#${i + 1}</strong> ${escapeText(row.name)} — ${row.score} pts <span class="lb-meta">${escapeText(row.track)} · ${new Date(row.at).toLocaleDateString()}</span></li>`
+          `<li><strong>#${i + 1}</strong> ${escapeText(row.name)}: ${row.score} pts <span class="lb-meta">${escapeText(row.track)} · ${new Date(row.at).toLocaleDateString()}</span></li>`
       )
       .join("");
   }
@@ -200,7 +200,7 @@
     return a;
   }
 
-  /* Browser TTS — slow contest pace, best English voice we can find */
+  /* Browser TTS: slow contest pace, best English voice we can find */
   let cachedVoices = [];
   let speakTimer = null;
   let selectedVoiceURI = localStorage.getItem("spellquest-voice") || "";
@@ -333,7 +333,7 @@
       try {
         if (synth.paused) synth.resume();
         const voice = pickEnglishVoice();
-        // Slow contest pace — never rush the word
+        // Slow contest pace, never rush the word
         const rate = slow ? 0.48 : 0.58;
         const say = slow
           ? `Listen carefully. The word is. ${clean}. Again. ${clean}.`
@@ -366,7 +366,7 @@
         utter.onend = finishUi;
         utter.onerror = () => {
           finishUi();
-          setSpeechStatus("Voice error — unmute the tab, then try Hear word again.", "bad");
+          setSpeechStatus("Voice error. Unmute the tab, then try Hear word again.", "bad");
         };
 
         synth.speak(utter);
@@ -529,7 +529,7 @@
     $("hud-stage").textContent = String(b.stage);
     $("hud-word").textContent = `${b.index + 1}/${b.queue.length}`;
     $("hud-score").textContent = String(b.score);
-    $("hud-lives").textContent = "♥".repeat(Math.max(0, b.lives)) || "—";
+    $("hud-lives").textContent = "♥".repeat(Math.max(0, b.lives)) || "0";
     $("hud-hints").textContent = String(b.hints);
   }
 
